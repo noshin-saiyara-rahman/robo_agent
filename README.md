@@ -6,7 +6,7 @@ Ask questions about a CSV file in plain language. A Gemini model writes pandas a
 
 > The demo uses a shared free-tier API key and a soft limit of 15 questions per session. If the daily quota is used up it shows a warning instead of an answer, and free Streamlit apps can go to sleep when idle (click the wake-up button if you see one).
 
-<!-- Add a short demo GIF here, for example: ![Demo](docs/demo.gif) -->
+![Demo](docs/demo.gif)
 
 ## What it does
 
