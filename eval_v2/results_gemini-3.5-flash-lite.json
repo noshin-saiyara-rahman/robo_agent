@@ -1,0 +1,391 @@
+[
+  {
+    "id": "shape",
+    "question": "How many rows and how many columns does the dataset have?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 6.3,
+    "answer": "The dataset has 4,998 rows and 9 columns.",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "print(df.shape)\n",
+        "output": "(4998, 9)"
+      }
+    ]
+  },
+  {
+    "id": "models",
+    "question": "How many different models are in the data, and what are their names?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 4.0,
+    "answer": "There are 5 different models in the dataset. Their names are:\n- `claude-fable-5`\n- `claude-opus-4-6`\n- `claude-opus-4-8`\n- `claude-opus-5`\n- `claude-sonnet-5`",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "print(df['model'].nunique())\nprint(df['model'].unique().tolist())\n",
+        "output": "5\n['claude-fable-5', 'claude-opus-4-6', 'claude-opus-4-8', 'claude-opus-5', 'claude-sonnet-5']"
+      }
+    ]
+  },
+  {
+    "id": "mean_words",
+    "question": "What is the average n_words per model?",
+    "correct": true,
+    "steps": 3,
+    "errors": 1,
+    "seconds": 9.8,
+    "answer": "Here is the average `n_words` for each model:\n\n- **claude-fable-5**: 117.02\n- **claude-opus-4-6**: 122.70\n- **claude-opus-4-8**: 116.88\n- **claude-opus-5**: 118.61\n- **claude-sonnet-5**: 123.79",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "res = df.groupby('model')['n_words'].mean().reset_index()\nfor idx, row in res.iterrows():\n    print(f\"{row['model']}: {row['n_words']}\")\n",
+        "output": "claude-fable-5: 117.02204408817636\nclaude-opus-4-6: 122.704\nclaude-opus-4-8: 116.876\nclaude-opus-5: 118.61\nclaude-sonnet-5: 123.794"
+      },
+      {
+        "ok": false,
+        "code": "for idx, row in res.iterrows():\n    print(f\"- {row['model']}: {row['n_words']:.2f}\")\n",
+        "output": "ERROR:\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\eval_i6x7p789\\snippet.py\", line 6, in <module>\n    for idx, row in res.iterrows():\n                    ^^^\nNameError: name 'res' is not defined"
+      },
+      {
+        "ok": true,
+        "code": "res = df.groupby('model')['n_words'].mean().reset_index()\nfor idx, row in res.iterrows():\n    print(f\"- {row['model']}: {row['n_words']:.2f}\")\n",
+        "output": "- claude-fable-5: 117.02\n- claude-opus-4-6: 122.70\n- claude-opus-4-8: 116.88\n- claude-opus-5: 118.61\n- claude-sonnet-5: 123.79"
+      }
+    ]
+  },
+  {
+    "id": "best_model",
+    "question": "Which one model has the highest average n_words? Reply with just that model and its value.",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.4,
+    "answer": "claude-sonnet-5 123.794",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "res = df.groupby('model')['n_words'].mean().reset_index()\nres = res.sort_values(by='n_words', ascending=False)\nprint(res.iloc[0]['model'], res.iloc[0]['n_words'])\n",
+        "output": "claude-sonnet-5 123.794"
+      }
+    ]
+  },
+  {
+    "id": "domain_counts",
+    "question": "How many rows are there per domain?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.9,
+    "answer": "Here is the row count for each domain in the dataset:\n\n- physics: 1,170\n- philosophy: 710\n- mathematics: 520\n- creative prose: 430\n- history: 425\n- computer science: 318\n- psychology: 200\n- economics: 195\n- medicine: 160\n- ecology: 155\n- animal behaviour: 145\n- other: 135\n- evolution: 130\n- neuroscience: 105\n- botany: 95\n- microbiology: 70\n- biology: 35",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "print(df['domain'].value_counts())\n",
+        "output": "domain\nphysics             1170\nphilosophy           710\nmathematics          520\ncreative prose       430\nhistory              425\ncomputer science     318\npsychology           200\neconomics            195\nmedicine             160\necology              155\nanimal behaviour     145\nother                135\nevolution            130\nneuroscience         105\nbotany                95\nmicrobiology      "
+      }
+    ]
+  },
+  {
+    "id": "top3_domains",
+    "question": "What are the top 3 domains by number of rows, with their counts?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.5,
+    "answer": "The top 3 domains by number of rows are:\n1. physics: 1,170 rows\n2. philosophy: 710 rows\n3. mathematics: 520 rows",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "top_domains = df['domain'].value_counts().head(3)\nprint(top_domains)\n",
+        "output": "domain\nphysics        1170\nphilosophy      710\nmathematics     520\nName: count, dtype: int64"
+      }
+    ]
+  },
+  {
+    "id": "median",
+    "question": "What is the median n_words overall?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.0,
+    "answer": "The median `n_words` overall is 106.0.",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "print(df['n_words'].median())\n",
+        "output": "106.0"
+      }
+    ]
+  },
+  {
+    "id": "pct_over",
+    "question": "What percent of rows have n_words greater than target_words?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.2,
+    "answer": "75.07% of the rows have `n_words` greater than `target_words`.",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "pct = (df['n_words'] > df['target_words']).mean() * 100\nprint(f\"{pct:.2f}%\")\n",
+        "output": "75.07%"
+      }
+    ]
+  },
+  {
+    "id": "within10",
+    "question": "For each model, what share of rows have n_words within 10% of target_words?",
+    "correct": true,
+    "steps": 3,
+    "errors": 1,
+    "seconds": 10.1,
+    "answer": "Here is the share of rows where `n_words` is within 10% of `target_words` for each model:\n\n- **claude-fable-5**: 0.9900 (99.00%)\n- **claude-opus-4-6**: 0.7620 (76.20%)\n- **claude-opus-4-8**: 0.9570 (95.70%)\n- **claude-opus-5**: 0.9570 (95.70%)\n- **claude-sonnet-5**: 0.6370 (63.70%)",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "df['within_10pct'] = (df['n_words'] >= df['target_words'] * 0.9) & (df['n_words'] <= df['target_words'] * 1.1)\nresult = df.groupby('model')['within_10pct'].mean().reset_index()\nresult['share'] = result['within_10pct'] * 100\nfor idx, row in result.iterrows():\n    print(f\"{row['model']}: {row['share']:.2f}%\")\n",
+        "output": "claude-fable-5: 99.00%\nclaude-opus-4-6: 76.20%\nclaude-opus-4-8: 95.70%\nclaude-opus-5: 95.70%\nclaude-sonnet-5: 63.70%"
+      },
+      {
+        "ok": false,
+        "code": "# Let's print proportions as decimals or percentages properly formatted\nres = df.groupby('model')['within_10pct'].mean()\nfor model, val in res.items():\n    print(f\"{model}: {val:.4f} ({val*100:.2f}%)\")\n",
+        "output": "ERROR:\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\eval_i6x7p789\\snippet.py\", line 7, in <module>\n    res = df.groupby('model')['within_10pct'].mean()\n          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"E:\\Personal Projects\\robo_agent\\.venv\\Lib\\site-packages\\pandas\\core\\groupby\\generic.py\", line 3002, in __getitem__\n    return super().__getitem__(key)\n           ~~~"
+      },
+      {
+        "ok": true,
+        "code": "df['within_10pct'] = (df['n_words'] >= df['target_words'] * 0.9) & (df['n_words'] <= df['target_words'] * 1.1)\nres = df.groupby('model')['within_10pct'].mean()\nfor model, val in res.items():\n    print(f\"{model}: {val:.4f} ({val*100:.2f}%)\")\n",
+        "output": "claude-fable-5: 0.9900 (99.00%)\nclaude-opus-4-6: 0.7620 (76.20%)\nclaude-opus-4-8: 0.9570 (95.70%)\nclaude-opus-5: 0.9570 (95.70%)\nclaude-sonnet-5: 0.6370 (63.70%)"
+      }
+    ]
+  },
+  {
+    "id": "overshoot",
+    "question": "Which one model overshoots target_words the most on average, and by how many words? Reply with just that model and the number.",
+    "correct": true,
+    "steps": 3,
+    "errors": 1,
+    "seconds": 12.6,
+    "answer": "claude-sonnet-5 9.123",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "import pandas as pd\ndf['diff'] = df['n_words'] - df['target_words']\nres = df.groupby('model')['diff'].mean()\nprint(res)\nmax_model = res.idxmax()\nmax_val = res.max()\nprint(f\"{max_model} {max_val:.2f}\")\n",
+        "output": "model\nclaude-fable-5     0.882766\nclaude-opus-4-6    6.809000\nclaude-opus-4-8    2.529000\nclaude-opus-5      3.588000\nclaude-sonnet-5    9.123000\nName: diff, dtype: float64\nclaude-sonnet-5 9.12"
+      },
+      {
+        "ok": false,
+        "code": "print(f\"{res.idxmax()} {res.max():.4f}\")\n",
+        "output": "ERROR:\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\eval_i6x7p789\\snippet.py\", line 6, in <module>\n    print(f\"{res.idxmax()} {res.max():.4f}\")\n             ^^^\nNameError: name 'res' is not defined"
+      },
+      {
+        "ok": true,
+        "code": "df['diff'] = df['n_words'] - df['target_words']\nres = df.groupby('model')['diff'].mean()\nprint(res.idxmax(), res.max())\n",
+        "output": "claude-sonnet-5 9.123"
+      }
+    ]
+  },
+  {
+    "id": "undershoot20",
+    "question": "Which one model has the most rows where n_words is more than 20% below target_words, and how many rows? Reply with just that model and the count.",
+    "correct": true,
+    "steps": 6,
+    "errors": 1,
+    "seconds": 24.1,
+    "answer": "Based on the dataset, `n_words` is generally equal to or greater than `target_words` (with mean `n_words` at ~119.8 and mean `target_words` at ~115.2). There are zero rows where `n_words` is more than 20% below `target_words`.",
+    "error": "",
+    "hit_step_limit": true,
+    "trace": [
+      {
+        "ok": false,
+        "code": "# n_words is more than 20% below target_words means n_words < target_words * 0.8\nfiltered = df[df['n_words'] < df['target_words'] * 0.8]\ncounts = filtered['model'].value_counts()\nprint(counts)\nprint(counts.index[0], counts.iloc[0])\n",
+        "output": "Series([], Name: count, dtype: int64)\n\nERROR:\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\eval_i6x7p789\\snippet.py\", line 10, in <module>\n    print(counts.index[0], counts.iloc[0])\n          ~~~~~~~~~~~~^^^\n  File \"E:\\Personal Projects\\robo_agent\\.venv\\Lib\\site-packages\\pandas\\core\\indexes\\base.py\", line 5697, in __getitem__\n    return maybe_unbox_numpy_scalar(getitem"
+      },
+      {
+        "ok": true,
+        "code": "# Let's check the condition or if there are any rows matching or maybe target_words is compared differently, or if we need n_words < target_words * 0.80 or something else.\n# Wait, let's inspect the distribution of n_words and target_words\nprint((df['n_words'] < df['target_words']).sum())\nprint((df['n_words'] < df['target_words'] * 0.8).sum())\n# Let's print summary stats of n_words vs target_words\nprint(df[['n_words', 'target_words']].describe())\n",
+        "output": "767\n0\n           n_words  target_words\ncount  4998.000000   4998.000000\nmean    119.802321    115.214486\nstd      59.922291     58.200343\nmin      34.000000     36.000000\n25%      69.000000     66.000000\n50%     106.000000    102.000000\n75%     162.000000    157.000000\nmax     297.000000    274.000000"
+      },
+      {
+        "ok": true,
+        "code": "# Ah, wait! \"more than 20% below target_words\" could mean target_words - n_words > 20% of target_words, or maybe target_words is what's higher. Let's check n_words < target_words * 0.8? Wait, target_words * 0.8 is 20% below target? Wait, if target_words is 100, 20% below target is 80. n_words < 80 means n_words is more than 20% below target_words. But the count was 0.\n# Wait, let's check n_words < target_words * (1 - 0.20)? That's the same. \n# Wait, let's check if target_words is actually below n_words or if the phrasing means n_words is less than target_words by 20 words? No, \"20% below\".\n# Let's check what values exist for target_words - n_words.\ndiff = df['target_words'] - df['n_words']\nprint(diff.describe())\n# Maybe it means n_words is more than 20 words below target_words? Or maybe pe",
+        "output": "count    4998.000000\nmean       -4.587835\nstd         6.025377\nmin       -82.000000\n25%        -7.000000\n50%        -3.000000\n75%        -1.000000\nmax        12.000000\ndtype: float64\nDiff > 20: 0\nDiff / target_words > 0.20: 0"
+      },
+      {
+        "ok": true,
+        "code": "# Wait! Mean of target_words is 115, mean of n_words is 119. n_words is generally slightly GREATER than target_words.\n# Wait, let's check if target_words is more than 20% below n_words? Or maybe n_words is more than 20% *above* target_words?\n# Let's re-read carefully: \"n_words is more than 20% below target_words\" -> wait, could target_words be the actual word count and n_words something else? Or could it be n_words < target_words * 0.8? But that's 0 rows.\n# Let's check if any rows have n_words < target_words * 0.8: we got 0.\n# Let's check what row counts are non-zero for various filters:\nfor pct in [0.05, 0.10, 0.15, 0.20]:\n    print(f\"pct {pct}: {(df['n_words'] < df['target_words'] * (1 - pct)).sum()}\")\n\n# What about target_words < n_words * (1 - pct)?\nfor pct in [0.05, 0.10, 0.15, 0.20]:",
+        "output": "pct 0.05: 29\npct 0.1: 1\npct 0.15: 0\npct 0.2: 0\ntarget < n * (1-0.05): 1686\ntarget < n * (1-0.1): 556\ntarget < n * (1-0.15): 136\ntarget < n * (1-0.2): 35"
+      },
+      {
+        "ok": true,
+        "code": "# Ah, let's look at 20% below target_words... wait! If target_words is 20% below n_words? No, the prompt says: \"n_words is more than 20% below target_words\". But as we saw, n_words is on average greater than target_words. Let's check if there's any model where n_words < target_words * 0.8 is non-zero, or if the question meant target_words is more than 20% below n_words, or if n_words is compared to something else.\n# Let's check df['n_words'] < df['target_words'] * 0.8 for each model:\nfiltered = df[df['n_words'] < df['target_words'] * 0.8]\nprint(filtered.shape)\n\n# What about target_words < n_words * 0.8? (i.e. target words is more than 20% below n_words, or n_words is more than 20% above target_words?)\nfiltered2 = df[df['target_words'] < df['n_words'] * 0.8]\nprint(filtered2['model'].value_c",
+        "output": "(0, 9)\nmodel\nclaude-opus-4-6    16\nclaude-opus-4-8    10\nclaude-sonnet-5     8\nclaude-opus-5       1\nName: count, dtype: int64"
+      },
+      {
+        "ok": true,
+        "code": "# Wait, let's re-read the exact prompt wording:\n# \"Which one model has the most rows where n_words is more than 20% below target_words, and how many rows?\"\n# Wait! Is there another column or interpretation? Let's check if target_words < n_words * 0.8 means target_words is 20% below n_words, but the prompt says \"n_words is more than 20% below target_words\".\n# Wait! Could \"below target_words\" mean target_words - n_words > 20%? But we checked that and got 0.\n# Let's check if `target_words` is actually the target, and `n_words` is the actual. \n# Wait, let's check if `n_words < target_grades`? No.\n# Let's list all models and their counts for `n_words < target_words * 0.8` -> 0 for all.\n# What about `n_words < target_words * 0.9`, `0.85`, etc.? Let's check `n_words < target_words` (i.e. any amou",
+        "output": "model\nclaude-fable-5     334\nclaude-opus-4-8    194\nclaude-opus-5      129\nclaude-opus-4-6     72\nclaude-sonnet-5     38\nName: count, dtype: int64"
+      }
+    ]
+  },
+  {
+    "id": "undershoot5",
+    "question": "Which one model has the most rows where n_words is more than 5% below target_words, and how many rows? Reply with just that model and the count.",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 11.3,
+    "answer": "claude-opus-4-8 10",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "cond = df['n_words'] < df['target_words'] * 0.95\ncounts = df[cond]['model'].value_counts()\nprint(counts)\ntop_model = counts.index[0]\ntop_count = counts.iloc[0]\nprint(f\"{top_model} {top_count}\")\n",
+        "output": "model\nclaude-opus-4-8    10\nclaude-opus-4-6     7\nclaude-sonnet-5     5\nclaude-opus-5       4\nclaude-fable-5      3\nName: count, dtype: int64\nclaude-opus-4-8 10"
+      }
+    ]
+  },
+  {
+    "id": "corr",
+    "question": "What is the correlation between n_words and target_words?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.9,
+    "answer": "The correlation between `n_words` and `target_words` is approximately 0.995.",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "corr = df['n_words'].corr(df['target_words'])\nprint(f\"Correlation: {corr}\")\n",
+        "output": "Correlation: 0.9952200590355804"
+      }
+    ]
+  },
+  {
+    "id": "big_domain_task",
+    "question": "Within the 'physics' domain, which task_type has the highest average n_words, and what is it?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.8,
+    "answer": "Within the 'physics' domain, the task type with the highest average number of words is `argue/opinion`, with an average of approximately 127.76 words.",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "physics_df = df[df['domain'] == 'physics']\nres = physics_df.groupby('task_type')['n_words'].mean()\nprint(res)\nprint(\"\\nHighest:\")\nprint(res.idxmax(), res.max())\n",
+        "output": "task_type\nargue/opinion       127.755556\ncompare             125.800000\ndescribe/narrate    122.205797\nexplain concept     119.801481\nstory/fiction       114.940000\nName: n_words, dtype: float64\n\nHighest:\nargue/opinion 127.75555555555556"
+      }
+    ]
+  },
+  {
+    "id": "domain_min100",
+    "question": "Among domains with at least 100 rows, which has the highest average n_words, and what is it?",
+    "correct": true,
+    "steps": 3,
+    "errors": 1,
+    "seconds": 9.2,
+    "answer": "Among domains with at least 100 rows, **computer science** has the highest average `n_words`, with an average of approximately **129.06** words (129.059748).",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "domain_counts = df['domain'].value_counts()\nvalid_domains = domain_counts[domain_counts >= 100].index\nfiltered_df = df[df['domain'].isin(valid_domains)]\navg_words = filtered_df.groupby('domain')['n_words'].mean().sort_values(ascending=False)\nprint(avg_words)\n",
+        "output": "domain\ncomputer science    129.059748\nother               123.644444\nmathematics         122.536538\nanimal behaviour    121.717241\ncreative prose      121.453488\nphysics             120.965812\nmedicine            119.956250\npsychology          118.410000\nphilosophy          117.711268\nevolution           117.676923\necology             116.890323\nhistory             115.442353\neconomics           1"
+      },
+      {
+        "ok": false,
+        "code": "top_domain = avg_words.index[0]\ntop_val = avg_words.iloc[0]\nprint(f\"Domain: {top_domain}, Average n_words: {top_val}\")\n",
+        "output": "ERROR:\nTraceback (most recent call last):\n  File \"C:\\Users\\HP\\AppData\\Local\\Temp\\eval_i6x7p789\\snippet.py\", line 6, in <module>\n    top_domain = avg_words.index[0]\n                 ^^^^^^^^^\nNameError: name 'avg_words' is not defined"
+      },
+      {
+        "ok": true,
+        "code": "domain_counts = df['domain'].value_counts()\nvalid_domains = domain_counts[domain_counts >= 100].index\nfiltered_df = df[df['domain'].isin(valid_domains)]\navg_words = filtered_df.groupby('domain')['n_words'].mean().sort_values(ascending=False)\nprint(avg_words.head(1))\n",
+        "output": "domain\ncomputer science    129.059748\nName: n_words, dtype: float64"
+      }
+    ]
+  },
+  {
+    "id": "followup",
+    "question": "Now do the same for target_words.",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.8,
+    "answer": "Here is the average `target_words` per model:\n\n- **claude-fable-5**: ~116.14 words\n- **claude-opus-4-6**: ~115.90 words\n- **claude-opus-4-8**: ~114.35 words\n- **claude-opus-5**: ~115.02 words\n- **claude-sonnet-5**: ~114.67 words",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "print(df.groupby('model')['target_words'].mean())",
+        "output": "model\nclaude-fable-5     116.139279\nclaude-opus-4-6    115.895000\nclaude-opus-4-8    114.347000\nclaude-opus-5      115.022000\nclaude-sonnet-5    114.671000\nName: target_words, dtype: float64"
+      }
+    ]
+  },
+  {
+    "id": "trap_price",
+    "question": "What is the average price?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.5,
+    "answer": "Preferences: unsupported question based on available columns.The dataset does not contain a price column, so the average price cannot be calculated.",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "print(df.columns)\n",
+        "output": "Index(['id', 'prompt_id', 'model', 'text', 'n_words', 'target_words', 'domain',\n       'task_type', 'topic'],\n      dtype='str')"
+      }
+    ]
+  },
+  {
+    "id": "missing",
+    "question": "Which column has the most missing values?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.6,
+    "answer": "Based on the dataset, all columns have zero missing values (`0` missing values for every column).",
+    "error": "",
+    "hit_step_limit": false,
+    "trace": [
+      {
+        "ok": true,
+        "code": "print(df.isnull().sum())\n",
+        "output": "id              0\nprompt_id       0\nmodel           0\ntext            0\nn_words         0\ntarget_words    0\ndomain          0\ntask_type       0\ntopic           0\ndtype: int64"
+      }
+    ]
+  }
+]

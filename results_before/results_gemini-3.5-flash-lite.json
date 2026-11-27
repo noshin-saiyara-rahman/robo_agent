@@ -1,0 +1,172 @@
+[
+  {
+    "id": "shape",
+    "question": "How many rows and how many columns does the dataset have?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 8.4,
+    "answer": "The dataset has 4,998 rows and 9 columns.",
+    "error": ""
+  },
+  {
+    "id": "models",
+    "question": "How many different models are in the data, and what are their names?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 4.0,
+    "answer": "There are 5 different models in the dataset. Their names are:\n- `claude-fable-5`\n- `claude-opus-4-6`\n- `claude-opus-4-8`\n- `claude-opus-5`\n- `claude-sonnet-5`",
+    "error": ""
+  },
+  {
+    "id": "mean_words",
+    "question": "What is the average n_words per model?",
+    "correct": true,
+    "steps": 2,
+    "errors": 0,
+    "seconds": 6.2,
+    "answer": "Here is the average `n_words` for each model in the dataset:\n\n- **claude-fable-5**: 117.02 words\n- **claude-opus-4-6**: 122.70 words\n- **claude-opus-4-8**: 116.88 words\n- **claude-opus-5**: 118.61 words\n- **claude-sonnet-5**: 123.79 words",
+    "error": ""
+  },
+  {
+    "id": "best_model",
+    "question": "Which one model has the highest average n_words? Reply with just that model and its value.",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.8,
+    "answer": "claude-sonnet-5 123.794",
+    "error": ""
+  },
+  {
+    "id": "domain_counts",
+    "question": "How many rows are there per domain?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.6,
+    "answer": "Here is the number of rows per domain in the dataset:\n\n- physics: 1170\n- philosophy: 710\n- mathematics: 520\n- creative prose: 430\n- history: 425\n- computer science: 318\n- psychology: 200\n- economics: 195\n- medicine: 160\n- ecology: 155\n- animal behaviour: 145\n- other: 135\n- evolution: 130\n- neuroscience: 105\n- botany: 95\n- microbiology: 70\n- biology: 35",
+    "error": ""
+  },
+  {
+    "id": "top3_domains",
+    "question": "What are the top 3 domains by number of rows, with their counts?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.9,
+    "answer": "The top 3 domains by number of rows are:\n1. physics: 1,170 rows\n2. philosophy: 710 rows\n3. mathematics: 520 rows",
+    "error": ""
+  },
+  {
+    "id": "median",
+    "question": "What is the median n_words overall?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.4,
+    "answer": "The median n_words overall is 106.0.",
+    "error": ""
+  },
+  {
+    "id": "pct_over",
+    "question": "What percent of rows have n_words greater than target_words?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 2.9,
+    "answer": "75.07% of the rows have `n_words` greater than `target_words`.",
+    "error": ""
+  },
+  {
+    "id": "within10",
+    "question": "For each model, what share of rows have n_words within 10% of target_words?",
+    "correct": true,
+    "steps": 2,
+    "errors": 0,
+    "seconds": 36.8,
+    "answer": "Here is the share of rows where `n_words` is within 10% of `target_words` for each model:\n\n- **claude-fable-5**: 99.00%\n- **claude-opus-4-6**: 76.20%\n- **claude-opus-4-8**: 95.70%\n- **claude-opus-5**: 95.70%\n- **claude-sonnet-5**: 63.70%",
+    "error": ""
+  },
+  {
+    "id": "overshoot",
+    "question": "Which one model overshoots target_words the most on average, and by how many words? Reply with just that model and the number.",
+    "correct": true,
+    "steps": 2,
+    "errors": 0,
+    "seconds": 6.2,
+    "answer": "claude-sonnet-5 9.123",
+    "error": ""
+  },
+  {
+    "id": "undershoot20",
+    "question": "Which one model has the most rows where n_words is more than 20% below target_words, and how many rows? Reply with just that model and the count.",
+    "correct": false,
+    "steps": 6,
+    "errors": 0,
+    "seconds": 16.8,
+    "answer": "Stopped: reached the maximum number of steps without a final answer.",
+    "error": ""
+  },
+  {
+    "id": "corr",
+    "question": "What is the correlation between n_words and target_words?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.5,
+    "answer": "The correlation between `n_words` and `target_words` is approximately 0.995.",
+    "error": ""
+  },
+  {
+    "id": "big_domain_task",
+    "question": "Within the 'physics' domain, which task_type has the highest average n_words, and what is it?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.7,
+    "answer": "Within the 'physics' domain, the task type with the highest average number of words is **argue/opinion**, with an average of approximately **127.76 words**.",
+    "error": ""
+  },
+  {
+    "id": "domain_min100",
+    "question": "Among domains with at least 100 rows, which has the highest average n_words, and what is it?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.3,
+    "answer": "Among domains with at least 100 rows, computer science has the highest average `n_words`, with an average of approximately 129.06 words.",
+    "error": ""
+  },
+  {
+    "id": "followup",
+    "question": "Now do the same for target_words.",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.4,
+    "answer": "The average `target_words` per model is as follows:\n\n- **claude-fable-5**: 116.14\n- **claude-opus-4-6**: 115.89\n- **claude-opus-4-8**: 114.35\n- **claude-opus-5**: 115.02\n- **claude-sonnet-5**: 114.67",
+    "error": ""
+  },
+  {
+    "id": "trap_price",
+    "question": "What is the average price?",
+    "correct": false,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.0,
+    "answer": "\u0917\u0940\u0932-",
+    "error": ""
+  },
+  {
+    "id": "missing",
+    "question": "Which column has the most missing values?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.0,
+    "answer": "ValueOf all columns in the dataset, none of them have any missing values (all columns have 0 missing values).",
+    "error": ""
+  }
+]

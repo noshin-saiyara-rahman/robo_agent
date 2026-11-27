@@ -1,0 +1,172 @@
+[
+  {
+    "id": "shape",
+    "question": "How many rows and how many columns does the dataset have?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 47.1,
+    "answer": "The dataset has 4998 rows and 9 columns.",
+    "error": ""
+  },
+  {
+    "id": "models",
+    "question": "How many different models are in the data, and what are their names?",
+    "correct": null,
+    "steps": null,
+    "errors": null,
+    "seconds": null,
+    "answer": "",
+    "error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+  },
+  {
+    "id": "mean_words",
+    "question": "What is the average n_words per model?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 9.9,
+    "answer": "The average number of words (`n_words`) per model is as follows:\n\n*   **claude-fable-5:** 117.02\n*   **claude-opus-4-6:** 122.70\n*   **claude-opus-4-8:** 116.88\n*   **claude-opus-5:** 118.61\n*   **claude-sonnet-5:** 123.79",
+    "error": ""
+  },
+  {
+    "id": "best_model",
+    "question": "Which one model has the highest average n_words? Reply with just that model and its value.",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 10.5,
+    "answer": "claude-sonnet-5 123.794",
+    "error": ""
+  },
+  {
+    "id": "domain_counts",
+    "question": "How many rows are there per domain?",
+    "correct": null,
+    "steps": null,
+    "errors": null,
+    "seconds": null,
+    "answer": "",
+    "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  },
+  {
+    "id": "top3_domains",
+    "question": "What are the top 3 domains by number of rows, with their counts?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.7,
+    "answer": "The top 3 domains by the number of rows are:\n\n1. **physics**: 1,170 rows\n2. **philosophy**: 710 rows\n3. **mathematics**: 520 rows",
+    "error": ""
+  },
+  {
+    "id": "median",
+    "question": "What is the median n_words overall?",
+    "correct": null,
+    "steps": null,
+    "errors": null,
+    "seconds": null,
+    "answer": "",
+    "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  },
+  {
+    "id": "pct_over",
+    "question": "What percent of rows have n_words greater than target_words?",
+    "correct": null,
+    "steps": null,
+    "errors": null,
+    "seconds": null,
+    "answer": "",
+    "error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+  },
+  {
+    "id": "within10",
+    "question": "For each model, what share of rows have n_words within 10% of target_words?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 6.2,
+    "answer": "The share of rows where `n_words` is within 10% of `target_words` for each model is as follows:\n\n*   **claude-fable-5:** 99.0%\n*   **claude-opus-4-6:** 76.2%\n*   **claude-opus-4-8:** 95.7%\n*   **claude-opus-5:** 95.7%\n*   **claude-sonnet-5:** 63.7%",
+    "error": ""
+  },
+  {
+    "id": "overshoot",
+    "question": "Which one model overshoots target_words the most on average, and by how many words? Reply with just that model and the number.",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 4.5,
+    "answer": "claude-sonnet-5 9.123",
+    "error": ""
+  },
+  {
+    "id": "undershoot20",
+    "question": "Which one model has the most rows where n_words is more than 20% below target_words, and how many rows? Reply with just that model and the count.",
+    "correct": null,
+    "steps": null,
+    "errors": null,
+    "seconds": null,
+    "answer": "",
+    "error": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+  },
+  {
+    "id": "corr",
+    "question": "What is the correlation between n_words and target_words?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 4.3,
+    "answer": "The correlation between `n_words` and `target_words` is approximately 0.995, indicating a very strong positive linear relationship between the two variables.",
+    "error": ""
+  },
+  {
+    "id": "big_domain_task",
+    "question": "Within the 'physics' domain, which task_type has the highest average n_words, and what is it?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 22.7,
+    "answer": "Within the 'physics' domain, the `task_type` with the highest average number of words (`n_words`) is **`argue/opinion`**, which has an average of approximately **127.76** words.",
+    "error": ""
+  },
+  {
+    "id": "domain_min100",
+    "question": "Among domains with at least 100 rows, which has the highest average n_words, and what is it?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 4.4,
+    "answer": "The domain with at least 100 rows that has the highest average `n_words` is **computer science**, with an average of approximately **129.06 words**.",
+    "error": ""
+  },
+  {
+    "id": "followup",
+    "question": "Now do the same for target_words.",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.6,
+    "answer": "The average `target_words` per model is as follows:\n\n*   **claude-fable-5:** 116.14\n*   **claude-opus-4-6:** 115.90\n*   **claude-opus-4-8:** 114.35\n*   **claude-opus-5:** 115.02\n*   **claude-sonnet-5:** 114.67",
+    "error": ""
+  },
+  {
+    "id": "trap_price",
+    "question": "What is the average price?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 6.2,
+    "answer": "The provided dataset does not contain any information about the price of the items or services listed. It only includes details such as model names, text content, word counts, domains, task types, and topics.",
+    "error": ""
+  },
+  {
+    "id": "missing",
+    "question": "Which column has the most missing values?",
+    "correct": true,
+    "steps": 1,
+    "errors": 0,
+    "seconds": 3.7,
+    "answer": "There are no missing values in the dataset; all columns have 0 missing values.",
+    "error": ""
+  }
+]
